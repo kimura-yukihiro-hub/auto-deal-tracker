@@ -68,7 +68,7 @@ def get_summary(sales: list[dict], now: datetime | None = None) -> str:
             return ""
         listing = "\n".join(f"- {s['title']}（{s.get('source', '')}）" for s in sales)
         text = parse_json_object(call_gemini(SYSTEM, f"今日（{now:%m月%d日}）のセールの見出し {len(sales)}件:\n{listing}",
-                                              temperature=0.4, retries=2)).get("summary", "")
+                                              temperature=0.4, retries=4)).get("summary", "")
         text = re.sub(r"\s+", " ", str(text)).strip()
         why = check(text, sales)
         if why:
